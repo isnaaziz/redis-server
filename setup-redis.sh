@@ -61,7 +61,7 @@ services:
     ports:
       - "${REDIS_PORT}:6379"
     volumes:
-      - ${REDIS_DATA_VOLUME}:/data
+      - redis_data:/data
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a \"$REDIS_PASSWORD\" ping | grep PONG"]
       interval: 10s
@@ -69,7 +69,8 @@ services:
       retries: 5
 
 volumes:
-  ${REDIS_DATA_VOLUME}:
+  redis_data:
+    name: ${REDIS_DATA_VOLUME}
 EOF
 }
 
